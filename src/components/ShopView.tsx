@@ -1160,7 +1160,34 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </div>
       </section>
 
-      {/* 2. Shop by Occasion & Celebration Type */}
+      {/* 2. Featured Jhoomer & Decorative Lights (promoted) */}
+      {featuredProducts.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex items-end justify-between">
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
+                <Sparkles className="h-3.5 w-3.5" />
+                DesiDiya Crystal Collection
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-0.5">
+                Featured Jhoomer &amp; Decorative Lights
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onNavigateAllProducts}
+              className="text-xs font-semibold text-stone-700 hover:text-amber-700"
+            >
+              Browse All →
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {featuredProducts.map((p) => renderProductCard(p))}
+          </div>
+        </section>
+      )}
+
+      {/* 3. Shop by Occasion & Celebration Type */}
       {activeOccasions.length > 0 && (
         <section className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1235,7 +1262,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </section>
       )}
 
-      {/* 3. Shoppable Decoration Designs & Inspiration Gallery */}
+      {/* 4. Shoppable Decoration Designs & Inspiration Gallery */}
       {publishedDesigns.length > 0 && (
         <section className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1366,7 +1393,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </section>
       )}
 
-      {/* 4. Curated Decoration Themes */}
+      {/* 5. Curated Decoration Themes */}
       {publishedDecorationThemes.length > 0 && (
         <section className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1431,7 +1458,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </section>
       )}
 
-      {/* 5. Turnkey Bulk Decoration Packages */}
+      {/* 6. Turnkey Bulk Decoration Packages */}
       {publishedPackages.length > 0 && (
         <section className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1535,7 +1562,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </section>
       )}
 
-      {/* 6. Active Bulk Shopping Campaigns */}
+      {/* 7. Active Bulk Shopping Campaigns */}
       {publiclyActiveCampaigns.length > 0 && (
         <section className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1620,33 +1647,6 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 </div>
               );
             })}
-          </div>
-        </section>
-      )}
-
-      {/* 7. Featured Products */}
-      {featuredProducts.length > 0 && (
-        <section className="space-y-5">
-          <div className="flex items-end justify-between">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
-                <Sparkles className="h-3.5 w-3.5" />
-                DesiDiya Crystal Collection
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-0.5">
-                Featured Jhoomer &amp; Decorative Lights
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={onNavigateAllProducts}
-              className="text-xs font-semibold text-stone-700 hover:text-amber-700"
-            >
-              Browse All →
-            </button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {featuredProducts.map((p) => renderProductCard(p))}
           </div>
         </section>
       )}
