@@ -277,7 +277,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
   ]);
 
   const featuredProducts = useMemo(
-    () => activeProducts.filter((p) => p.featured).slice(0, 3),
+    () =>
+      activeProducts
+        .filter((p) => p.featured)
+        .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+        .slice(0, 30),
     [activeProducts]
   );
 
@@ -1627,10 +1631,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
             <div>
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
                 <Sparkles className="h-3.5 w-3.5" />
-                Curated Spotlight
+                DesiDiya Crystal Collection
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-0.5">
-                Featured Decoration &amp; Gifting Products
+                Featured Jhoomer &amp; Decorative Lights
               </h2>
             </div>
             <button
